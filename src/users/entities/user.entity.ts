@@ -37,6 +37,12 @@ export class User {
   })
   createdAt: Date;
 
+  @Column('text', {
+    array: true,
+    default: ['user'],
+  })
+  roles: string[];
+
   @BeforeInsert()
   checkFieldsBeforeInsert() {
     this.email = this.email.toLowerCase().trim();
