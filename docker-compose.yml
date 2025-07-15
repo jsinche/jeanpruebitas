@@ -8,7 +8,7 @@ services:
       - POSTGRES_PASSWORD=postgres
     container_name: postgres
     volumes:
-      - ./pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql/data
     ports:
       - '5433:5432'
   app:
@@ -35,3 +35,8 @@ services:
       - '5050:80'
     depends_on:
       - db
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+volumes:
+  pgadmin_data:
+  pgdata:
