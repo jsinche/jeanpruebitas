@@ -3,8 +3,11 @@ import {
   BeforeUpdate,
   Column,
   Entity,
+  JoinColumn,
+  ManyToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import { Tenant } from '../../tenants/entities/tenant.entity';
 
 @Entity('users')
 export class User {
@@ -42,6 +45,13 @@ export class User {
     default: ['user'],
   })
   roles: string[];
+
+  @Column('int', { nullable: false })
+  tenantId: number;
+
+  @ManyToOne(() => Tenant, (tenant) => tenant.users)
+  @JoinColumn({ name: 'tenantId' })
+  tenant: Tenant;
 
   @BeforeInsert()
   checkFieldsBeforeInsert() {
